@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Palette: Premium White + Deep Navy + Royal/Electric Blue + Cool Grey/Silver */
+  --color-navy-950: #041024;
+  --color-navy-900: #071a38;
+  --color-navy-800: #0c2650;
+  --color-navy-700: #13356b;
+  --color-navy-600: #1b468c;
+
+  --color-royal-700: #1440a8;
+  --color-royal-600: #1a56db;
+  --color-royal-500: #2563eb;
+  --color-electric-500: #2f7bff;
+  --color-electric-400: #5ea0ff;
+  --color-electric-300: #93c5fd;
+
+  --color-ice-50: #f4f7fc;
+  --color-ice-100: #e9eff8;
+  --color-ice-200: #d5e1f0;
+  --color-silver-300: #cbd5e1;
+  --color-silver-400: #94a3b8;
+  --color-silver-500: #64748b;
+  --color-silver-600: #475569;
+
+  /* Editorial Typography */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #071a38;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #071a38;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Custom subtle architectural grid background */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(7, 26, 56, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 26, 56, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(94, 160, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 160, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Hairline editorial rule */
+.rule-silver {
+  border-color: #d5e1f0;
+}
+
+/* Smooth glass-light header without heavy blur gimmicks */
+.nav-scrolled {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #d5e1f0;
+}
+
+/* Cinematic preloader shimmer sweep */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.preloader-sweep {
+  animation: lightSweep 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .preloader-sweep {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: #071a38;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f7fc;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8c9e0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a56db;
+}
+
+/* Editorial card hover lift */
+.editorial-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -20px rgba(7, 26, 56, 0.14);
+}
+
+/* Utility line clamp */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hide scrollbars cleanly for horizontal pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Refined focus ring inside dark surfaces */
+.dark-surface :focus-visible {
+  outline-color: #93c5fd;
+}

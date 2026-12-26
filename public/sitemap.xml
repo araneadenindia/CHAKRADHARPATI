@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace https://YOUR-DOMAIN.example with the confirmed production domain before deploy -->
+  <url><loc>https://YOUR-DOMAIN.example/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/about</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/awards</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/ventures</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/ventures/9sfs</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/ventures/chakri-talks</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/school</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/contact</loc></url>
+</urlset>
+

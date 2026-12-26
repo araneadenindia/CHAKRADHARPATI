@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ventures/checkmate-ops
+
+# Replace with the confirmed production domain before deployment
+# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+
