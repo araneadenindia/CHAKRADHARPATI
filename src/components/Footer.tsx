@@ -1,14 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Instagram, Mail, MapPin, Phone, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { useContent } from '../context/ContentContext'
 
-interface FooterProps {
-  onReplayIntro: () => void
-}
-
-export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
-  const { content, openCms } = useContent()
+export const Footer: React.FC = () => {
+  const { content } = useContent()
   const { contact, socials } = content
   const year = new Date().getFullYear()
 
@@ -29,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
                   CHAKRADHAR PATI
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-blue-300">
-                  ARENEA DEN Edition
+                  Official Portfolio
                 </p>
               </div>
             </Link>
@@ -98,7 +94,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           {/* Ventures Column */}
           <div className="lg:col-span-3">
             <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-blue-300">
-              Ventures &amp; Pages
+              Ventures &amp; Brands
             </h2>
             <ul className="mt-5 space-y-2.5 text-sm text-slate-300">
               <li>
@@ -114,17 +110,6 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
               <li>
                 <Link to="/school" className="transition hover:text-white">
                   Harshateja English Medium School
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/ventures/checkmate-ops"
-                  className="inline-flex items-center gap-2 transition hover:text-white"
-                >
-                  <span>Checkmate Ops</span>
-                  <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-blue-200">
-                    Draft
-                  </span>
                 </Link>
               </li>
             </ul>
@@ -167,26 +152,29 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           </div>
         </div>
 
-        {/* Bottom utility bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
-          <p>© {year} Chakradhar Pati. Verified supplied facts only. All supplied images &amp; logos preserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={onReplayIntro}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-slate-300 transition hover:text-white"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Replay Intro</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => openCms('hero')}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-slate-300 transition hover:text-white"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Manage Content (Local CMS)</span>
-            </button>
+        {/* Bottom bar with refined ARENEA DEN credit */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+          <p className="text-xs text-slate-400">
+            © {year} Chakradhar Pati. All rights reserved.
+          </p>
+
+          <div className="group flex flex-col items-start sm:items-end">
+            <span className="font-mono text-[9.5px] uppercase tracking-[0.26em] text-slate-400 transition-colors duration-300 group-hover:text-blue-200">
+              Made with precision by
+            </span>
+            <span className="relative mt-1 inline-flex items-center gap-2 font-display text-sm font-extrabold tracking-[0.18em] text-white">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_#60a5fa] transition-transform duration-300 group-hover:scale-125"
+              />
+              <span className="bg-gradient-to-r from-white via-blue-100 to-blue-300 bg-clip-text text-transparent transition-all duration-300 group-hover:from-blue-200 group-hover:via-white group-hover:to-blue-300">
+                ARENEA DEN
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="mt-1 h-[1.5px] w-16 origin-left bg-gradient-to-r from-blue-500 via-blue-300 to-transparent transition-all duration-500 group-hover:w-full sm:origin-right sm:bg-gradient-to-l"
+            />
           </div>
         </div>
       </div>

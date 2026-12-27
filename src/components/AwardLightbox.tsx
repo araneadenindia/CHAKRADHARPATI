@@ -121,12 +121,19 @@ export const AwardLightbox: React.FC<AwardLightboxProps> = ({
 
         {/* Caption Plate */}
         <div className="border-t border-white/10 bg-white px-6 py-5 text-[#071a38] sm:px-8 sm:py-6">
-          <h3
-            id="award-lightbox-title"
-            className="font-display text-xl font-bold tracking-tight text-[#071a38] sm:text-2xl"
-          >
-            {active.title}
-          </h3>
+          <div className="flex flex-wrap items-center gap-3">
+            <h3
+              id="award-lightbox-title"
+              className="font-display text-xl font-bold tracking-tight text-[#071a38] sm:text-2xl"
+            >
+              {active.title}
+            </h3>
+            {active.year && (
+              <span className="rounded-full bg-[#eef4ff] px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#1440a8]">
+                {active.year}
+              </span>
+            )}
+          </div>
           <p id="award-lightbox-caption" className="mt-1.5 text-sm leading-relaxed text-[#334155] sm:text-base">
             {active.caption}
           </p>

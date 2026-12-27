@@ -96,6 +96,11 @@ export const AwardsGallery: React.FC<AwardsGalleryProps> = ({
                       {String(idx + 1).padStart(2, '0')} / RECOGNITION
                     </span>
                     <span className="h-px flex-1 bg-[#e2e8f0]" aria-hidden="true" />
+                    {award.year && (
+                      <span className="rounded-full bg-[#eef4ff] px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#1440a8]">
+                        {award.year}
+                      </span>
+                    )}
                   </div>
 
                   <h3

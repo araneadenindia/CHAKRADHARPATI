@@ -1,15 +1,17 @@
 import React, { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
-import { ArrowRight, ArrowUpRight, Instagram, Mail, Phone, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Instagram, Mail, Phone } from 'lucide-react'
 import { useContent } from '../context/ContentContext'
 import { usePrefersReducedMotion, useScrollReveals } from '../hooks/useMotion'
 import { AwardsGallery } from '../components/AwardsGallery'
 import { LogoFrame } from '../components/LogoFrame'
+import { LeadershipShowcase } from '../components/LeadershipShowcase'
+import { InstagramReelsShowcase } from '../components/InstagramReelsShowcase'
 
 export const HomePage: React.FC = () => {
   const { content } = useContent()
-  const { hero, about, awards, ventures, nineSfs, contact } = content
+  const { hero, about, awards, ventures, nineSfs, chakriTalks, contact } = content
   const pageRef = useRef<HTMLDivElement>(null)
   const heroRef = useRef<HTMLElement>(null)
   const reduced = usePrefersReducedMotion()
@@ -164,46 +166,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================
-          2. NAVY CONTRAST BAND — Leadership Affiliations
+          2. SIGNATURE LEADERSHIP & COMMUNITY SHOWCASE
          ============================================ */}
-      <section className="dark-surface relative overflow-hidden bg-[#071a38] text-white">
-        <div className="bg-navy-grid pointer-events-none absolute inset-0 opacity-45" />
-        <div className="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10 lg:py-14">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-md" data-reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-blue-300">
-                Leadership &amp; Community Service
-              </p>
-              <p className="mt-2.5 font-serif text-2xl italic leading-snug text-white sm:text-3xl">
-                “{about.brandPhilosophyQuote}”
-              </p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-blue-200/80">
-                {about.brandPhilosophyLabel} — {nineSfs.brandName}
-              </p>
-            </div>
-
-            <div
-              data-stagger-group
-              className="grid flex-1 gap-3 sm:grid-cols-2 lg:max-w-3xl lg:grid-cols-3"
-            >
-              {about.roles.slice(0, 6).map((item) => (
-                <div
-                  key={item.id}
-                  data-stagger-item
-                  className="rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5 transition hover:border-blue-300/40 hover:bg-white/[0.08]"
-                >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-blue-300">
-                    {item.role}
-                  </p>
-                  <p className="mt-1 text-xs font-medium leading-snug text-white">
-                    {item.organization}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <LeadershipShowcase
+        roles={about.roles}
+        brandPhilosophyLabel={about.brandPhilosophyLabel}
+        brandPhilosophyQuote={about.brandPhilosophyQuote}
+        nineSfsBrandName={nineSfs.brandName}
+      />
 
       {/* ============================================
           3. ABOUT TEASER — Editorial Story & Expertise
@@ -330,16 +300,12 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div data-stagger-group className="grid gap-6 md:grid-cols-2">
+          <div data-stagger-group className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleVentures.map((venture) => (
               <article
                 key={venture.id}
                 data-stagger-item
-                className={`editorial-card flex flex-col justify-between rounded-[26px] border p-7 sm:p-8 ${
-                  venture.status === 'draft'
-                    ? 'border-dashed border-[#b8c9e0] bg-[#f8fafd]'
-                    : 'border-[#d5e1f0] bg-white'
-                }`}
+                className="editorial-card flex flex-col justify-between rounded-[26px] border border-[#d5e1f0] bg-white p-7 sm:p-8"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -402,90 +368,44 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ============================================
-          6. 9SFS EDUPRO SPOTLIGHT
+          6A. SECTION 01 — CHAKRI TALKS REELS SHOWCASE
          ============================================ */}
-      <section className="dark-surface relative overflow-hidden bg-[#041024] py-20 text-white lg:py-24">
-        <div className="bg-navy-grid pointer-events-none absolute inset-0 opacity-50" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-[#1a56db]/30 blur-3xl"
-        />
+      <InstagramReelsShowcase
+        id="chakri-talks-reels"
+        theme="chakri"
+        logo={chakriTalks.logo}
+        logoVariant="white"
+        logoAlt="Official Chakri Talks logo"
+        heading="CHAKRI TALKS"
+        subheading="Conversations That Inspire. Stories That Matter."
+        instagramUrl={chakriTalks.instagramUrl}
+        instagramHandle={chakriTalks.instagramHandle}
+        ctaLabel="EXPLORE CHAKRI TALKS ON INSTAGRAM"
+        internalRoute="/ventures/chakri-talks"
+        internalLabel="Chakri Talks Page"
+        reels={chakriTalks.reels}
+      />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7" data-reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/35 bg-blue-500/15 px-4 py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-blue-300" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-blue-200">
-                  Flagship Initiative • {nineSfs.alternateName}
-                </span>
-              </div>
-
-              <h2 className="mt-6 font-display text-[clamp(2.2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-tight text-white">
-                {nineSfs.platformBanner}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-blue-100/90 sm:text-lg">
-                {nineSfs.positioning}. Explore all 11 communication categories, 99 faithfully transcribed domains, and the interactive 9SFS 9-Step Method.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs tracking-wider text-blue-200">
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5">
-                  99 Domains
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5">
-                  11 Categories
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5">
-                  9-Step Method
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5">
-                  “{nineSfs.philosophy}”
-                </span>
-              </div>
-
-              <div className="mt-9 flex flex-wrap gap-3.5">
-                <Link
-                  to="/ventures/9sfs"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#071a38] transition hover:bg-blue-100"
-                >
-                  <span>Explore 9SFS EDUPRO</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={nineSfs.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-blue-300 hover:bg-blue-600/30"
-                >
-                  <Instagram className="h-4 w-4 text-blue-300" />
-                  <span>{nineSfs.instagramHandle}</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center lg:col-span-5" data-reveal data-reveal-delay="0.12">
-              <div className="relative rounded-[32px] border border-white/15 bg-white/[0.04] p-8 text-center backdrop-blur-sm sm:p-10">
-                <LogoFrame
-                  src={nineSfs.logo}
-                  alt="Official 9SFS EDUPRO logo"
-                  variant="dark"
-                  size="lg"
-                  className="mx-auto"
-                />
-                <p className="mt-6 font-display text-2xl font-bold tracking-tight text-white">
-                  {nineSfs.brandName}
-                </p>
-                <p className="mt-1 font-serif text-xl italic text-blue-300">
-                  “{nineSfs.philosophy}”
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                  {nineSfs.tagline}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ============================================
+          6B. SECTION 02 — 9SFS EDUPRO REELS SHOWCASE
+         ============================================ */}
+      <InstagramReelsShowcase
+        id="9sfs-reels"
+        theme="9sfs"
+        logo={nineSfs.logo}
+        logoVariant="dark"
+        logoAlt="Official 9SFS EDUPRO logo"
+        heading="9SFS EDUPRO"
+        tagline="BASICS TO BRILLIANCE"
+        subheading="Empowering Communication. Transforming Potential into Performance."
+        metaPills={['99 Domains', '11 Categories', '9-Step Method', nineSfs.alternateName]}
+        instagramUrl={nineSfs.instagramUrl}
+        instagramHandle={nineSfs.instagramHandle}
+        ctaLabel="EXPLORE 9SFS ON INSTAGRAM"
+        internalRoute="/ventures/9sfs"
+        internalLabel="Explore 9SFS EDUPRO"
+        reels={nineSfs.reels}
+      />
 
       {/* ============================================
           7. DIRECT INVITATION / CONTACT CTA

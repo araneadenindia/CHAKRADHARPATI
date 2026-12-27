@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, SlidersHorizontal, X } from 'lucide-react'
-import { useContent } from '../context/ContentContext'
+import { Menu, X } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -9,7 +8,6 @@ const NAV_ITEMS = [
   { to: '/awards', label: 'Awards' },
   { to: '/ventures', label: 'Ventures' },
   { to: '/ventures/9sfs', label: '9SFS EDUPRO' },
-  { to: '/school', label: 'School' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -17,7 +15,6 @@ export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
-  const { openCms, isLocalModified } = useContent()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -45,11 +42,7 @@ export const Header: React.FC = () => {
 
   const isVentureActive = (to: string) => {
     if (to === '/ventures') {
-      return (
-        pathname === '/ventures' ||
-        pathname === '/ventures/chakri-talks' ||
-        pathname === '/ventures/checkmate-ops'
-      )
+      return pathname === '/ventures' || pathname === '/ventures/chakri-talks'
     }
     return pathname === to
   }
@@ -93,7 +86,7 @@ export const Header: React.FC = () => {
                 end={item.to === '/'}
                 className={({ isActive }) => {
                   const active = item.to === '/ventures' ? customActive : isActive
-                  return `relative rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+                  return `relative rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors ${
                     active
                       ? 'bg-[#eef4ff] font-semibold text-[#1440a8]'
                       : 'text-[#334155] hover:bg-[#f4f7fc] hover:text-[#071a38]'
@@ -106,23 +99,8 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Desktop Right Actions */}
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <button
-            type="button"
-            onClick={() => openCms('hero')}
-            title="Open local editable CMS panel"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d5e1f0] bg-white px-3.5 py-2 text-[12px] font-medium text-[#334155] transition hover:border-[#2563eb]/45 hover:bg-[#f4f7fc] hover:text-[#071a38]"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[#1a56db]" />
-            <span>CMS</span>
-            {isLocalModified && (
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-[#2563eb]"
-                aria-label="Local edits active"
-              />
-            )}
-          </button>
+        {/* Desktop Right Action */}
+        <div className="hidden items-center lg:flex">
           <Link
             to="/contact"
             className="inline-flex items-center rounded-full bg-[#071a38] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#1a56db]"
@@ -161,8 +139,6 @@ export const Header: React.FC = () => {
               { to: '/ventures', label: 'Ventures Overview' },
               { to: '/ventures/9sfs', label: '9SFS EDUPRO' },
               { to: '/ventures/chakri-talks', label: 'Chakri Talks' },
-              { to: '/ventures/checkmate-ops', label: 'Checkmate Ops (Draft)' },
-              { to: '/school', label: 'Harshateja School' },
               { to: '/contact', label: 'Contact' },
             ].map((link) => (
               <NavLink
@@ -182,21 +158,10 @@ export const Header: React.FC = () => {
             ))}
           </nav>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-[#e2e8f0] pt-6">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                openCms('hero')
-              }}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#d5e1f0] bg-[#f4f7fc] px-5 py-3 text-sm font-semibold text-[#071a38]"
-            >
-              <SlidersHorizontal className="h-4 w-4 text-[#1a56db]" />
-              Open Editable CMS
-            </button>
+          <div className="mt-8 border-t border-[#e2e8f0] pt-6">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-[#071a38] px-5 py-3.5 text-sm font-semibold text-white"
+              className="inline-flex w-full items-center justify-center rounded-full bg-[#071a38] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1a56db]"
             >
               Connect / Invite for a Session
             </Link>

@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Film, Instagram, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, Film, Instagram } from 'lucide-react'
 import { useContent } from '../context/ContentContext'
 import { useScrollReveals } from '../hooks/useMotion'
 import { LogoFrame } from '../components/LogoFrame'
 
 export const ChakriTalksPage: React.FC = () => {
-  const { content, openCms } = useContent()
+  const { content } = useContent()
   const { chakriTalks } = content
   const ref = useRef<HTMLDivElement>(null)
   useScrollReveals(ref)
@@ -54,7 +54,7 @@ export const ChakriTalksPage: React.FC = () => {
               <p className="mt-3 text-base leading-relaxed text-[#475569] sm:text-lg">
                 {chakriTalks.descriptionPlaceholder
                   ? chakriTalks.descriptionPlaceholder
-                  : 'An associated brand/venture featured with its supplied official logo and Instagram channel. The official mission, content pillars, and Chakradhar Pati’s exact role/title have not yet been supplied and are kept editable below.'}
+                  : 'An associated brand/venture featured with its supplied official logo and Instagram channel. The official mission, content pillars, and Chakradhar Pati’s exact role/title have not yet been supplied.'}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -67,22 +67,12 @@ export const ChakriTalksPage: React.FC = () => {
                   <Instagram className="h-4 w-4" />
                   <span>Visit {chakriTalks.instagramHandle} on Instagram</span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={() => openCms('chakri-talks')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#d5e1f0] bg-white px-6 py-3.5 text-sm font-semibold text-[#071a38] transition hover:border-[#1a56db] hover:text-[#1440a8]"
-                >
-                  <SlidersHorizontal className="h-4 w-4 text-[#1a56db]" />
-                  <span>Edit Details &amp; Media in CMS</span>
-                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Editable placeholders for unconfirmed fields */}
       <section className="bg-[#f4f7fc] py-16 lg:py-22">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid gap-6 md:grid-cols-3" data-stagger-group>
@@ -91,7 +81,7 @@ export const ChakriTalksPage: React.FC = () => {
               className="rounded-[24px] border border-dashed border-[#b8c9e0] bg-white p-7"
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1a56db]">
-                Role / Title (Editable)
+                Role / Title
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                 {chakriTalks.rolePlaceholder || 'More details coming soon — role/title pending confirmation.'}
@@ -102,7 +92,7 @@ export const ChakriTalksPage: React.FC = () => {
               className="rounded-[24px] border border-dashed border-[#b8c9e0] bg-white p-7"
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1a56db]">
-                Mission Statement (Editable)
+                Mission Statement
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                 {chakriTalks.missionPlaceholder || 'More details coming soon — official mission to be supplied.'}
@@ -113,7 +103,7 @@ export const ChakriTalksPage: React.FC = () => {
               className="rounded-[24px] border border-dashed border-[#b8c9e0] bg-white p-7"
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1a56db]">
-                Content Pillars (Editable)
+                Content Pillars
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#475569]">
                 {chakriTalks.contentPillarsPlaceholder || 'More details coming soon — content categories to be supplied.'}
@@ -121,32 +111,21 @@ export const ChakriTalksPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Approved Reels / Videos section (no automatic Instagram scraping) */}
           <div className="mt-12 rounded-[28px] border border-[#d5e1f0] bg-white p-8 sm:p-10" data-reveal>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <Film className="h-5 w-5 text-[#1a56db]" />
-                <h2 className="font-display text-2xl font-bold text-[#071a38]">
-                  Approved Reels &amp; Videos
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => openCms('chakri-talks')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#d5e1f0] bg-[#f4f7fc] px-4 py-2 text-xs font-semibold text-[#071a38] transition hover:border-[#1a56db] hover:text-[#1440a8]"
-              >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#1a56db]" />
-                <span>Add Approved Link</span>
-              </button>
+            <div className="flex items-center gap-3">
+              <Film className="h-5 w-5 text-[#1a56db]" />
+              <h2 className="font-display text-2xl font-bold text-[#071a38]">
+                Approved Reels &amp; Videos
+              </h2>
             </div>
 
             {publishedMedia.length === 0 ? (
               <div className="mt-7 rounded-2xl border border-dashed border-[#cbd5e1] bg-[#f8fafd] p-10 text-center">
                 <p className="font-display text-lg font-bold text-[#071a38]">
-                  No approved reels or videos added yet
+                  Watch the latest conversations on Instagram
                 </p>
                 <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#64748b]">
-                  This portfolio intentionally does not scrape Instagram automatically. Use the direct link to{' '}
+                  Explore official content directly at{' '}
                   <a
                     href={chakriTalks.instagramUrl}
                     target="_blank"
@@ -154,8 +133,8 @@ export const ChakriTalksPage: React.FC = () => {
                     className="font-semibold text-[#1440a8] underline"
                   >
                     {chakriTalks.instagramHandle}
-                  </a>{' '}
-                  or add client-approved reel/video entries via the Local CMS.
+                  </a>
+                  .
                 </p>
               </div>
             ) : (

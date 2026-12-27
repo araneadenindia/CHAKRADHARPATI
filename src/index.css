@@ -175,3 +175,181 @@
 .dark-surface :focus-visible {
   outline-color: #93c5fd;
 }
+
+/* =====================================================
+   Leadership & Community Service — Scoped Motion System
+   ===================================================== */
+@keyframes lsSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lsSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes lsBorderConic {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lsLightStreak {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  42% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lsParticleFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(0, -44px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes lsPrismDrift {
+  0% {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(62deg) rotateZ(360deg);
+  }
+}
+
+@keyframes lsQuoteSheen {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.ls-ring-cw {
+  animation: lsSpinSlow 24s linear infinite;
+}
+
+.ls-ring-ccw {
+  animation: lsSpinReverse 18s linear infinite;
+}
+
+.ls-ring-pulse-cw {
+  animation: lsSpinSlow 34s linear infinite;
+}
+
+.ls-prism-orbit {
+  animation: lsPrismDrift 22s linear infinite;
+}
+
+.ls-jci-border-glow {
+  animation: lsBorderConic 9s linear infinite;
+}
+
+.ls-jci-streak {
+  animation: lsLightStreak 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ls-particle {
+  animation: lsParticleFloat 5.5s ease-in-out infinite;
+}
+
+.ls-quote-shimmer {
+  background-size: 200% 100%;
+  animation: lsQuoteSheen 8s ease-in-out infinite;
+}
+
+/* 3D interactive tile surface */
+.ls-tile {
+  transform-style: preserve-3d;
+  transition:
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    opacity 0.35s ease;
+  will-change: transform;
+}
+
+.ls-tile-spotlight {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(94, 160, 255, 0.22),
+    rgba(37, 99, 235, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.3s ease;
+}
+
+.ls-tile-jci .ls-tile-spotlight {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(147, 197, 253, 0.36),
+    rgba(37, 99, 235, 0.14) 44%,
+    transparent 72%
+  );
+}
+
+.ls-edge-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-ring-cw,
+  .ls-ring-ccw,
+  .ls-ring-pulse-cw,
+  .ls-prism-orbit,
+  .ls-jci-border-glow,
+  .ls-jci-streak,
+  .ls-particle,
+  .ls-quote-shimmer {
+    animation: none !important;
+  }
+  .ls-tile {
+    transform: none !important;
+  }
+}

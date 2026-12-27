@@ -37,6 +37,7 @@ export interface AwardItem {
   caption: string
   presenter?: string
   venue?: string
+  year?: string
   image: string
   alt: string
   isLowResOriginal?: boolean
@@ -91,6 +92,18 @@ export interface NineSfsOffering {
   description: string
 }
 
+export interface InstagramReelItem {
+  id: string
+  url: string
+  shortcode?: string
+  title: string
+  thumbnailUrl?: string
+  notes?: string
+  order: number
+  published: boolean
+  featured: boolean
+}
+
 export interface NineSfsContent {
   brandName: string
   alternateName: string
@@ -108,6 +121,7 @@ export interface NineSfsContent {
   categories: NineSfsCategory[]
   steps: NineSfsStep[]
   offerings: NineSfsOffering[]
+  reels: InstagramReelItem[]
 }
 
 export interface ChakriTalksMediaItem {
@@ -128,19 +142,7 @@ export interface ChakriTalksContent {
   instagramHandle: string
   logo: string
   mediaItems: ChakriTalksMediaItem[]
-}
-
-export interface CheckmateOpsContent {
-  brandName: string
-  isPublished: boolean
-  role: string
-  foundingDate: string
-  description: string
-  services: string
-  logoUrl: string
-  mediaNotes: string
-  websiteUrl: string
-  socialUrl: string
+  reels: InstagramReelItem[]
 }
 
 export interface SchoolContent {
@@ -180,7 +182,6 @@ export interface PortfolioContent {
   ventures: VentureCard[]
   nineSfs: NineSfsContent
   chakriTalks: ChakriTalksContent
-  checkmateOps: CheckmateOpsContent
   school: SchoolContent
   contact: ContactContent
   socials: SocialLinkItem[]
