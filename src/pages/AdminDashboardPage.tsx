@@ -72,25 +72,40 @@ export const AdminDashboardPage: React.FC = () => {
 
     fetch('/api/admin/session', { credentials: 'include' })
       .then(async (res) => {
-        if (!res.ok) {
+        if (res.ok) {
+          const data = (await res.json()) as {
+            authenticated?: boolean
+            username?: string
+            mustChangePassword?: boolean
+          }
+          if (!data.authenticated) {
+            navigate('/admin', { replace: true })
+            return
+          }
+          setUsername(data.username ?? 'admin')
+          setMustChangePassword(Boolean(data.mustChangePassword))
+          if (data.mustChangePassword) setActiveTab('security')
+          setAuthState('ok')
+          return
+        }
+        if (res.status === 401) {
           navigate('/admin', { replace: true })
           return
         }
-        const data = (await res.json()) as {
-          authenticated?: boolean
-          username?: string
-          mustChangePassword?: boolean
-        }
-        if (!data.authenticated) {
-          navigate('/admin', { replace: true })
+        // Fallback for static preview / unconfigured server auth
+        if (window.sessionStorage.getItem('cp_admin_local_auth_v1') === '1') {
+          setUsername('admin (local)')
+          setAuthState('ok')
           return
         }
-        setUsername(data.username ?? 'admin')
-        setMustChangePassword(Boolean(data.mustChangePassword))
-        if (data.mustChangePassword) setActiveTab('security')
-        setAuthState('ok')
+        navigate('/admin', { replace: true })
       })
       .catch(() => {
+        if (window.sessionStorage.getItem('cp_admin_local_auth_v1') === '1') {
+          setUsername('admin (local)')
+          setAuthState('ok')
+          return
+        }
         navigate('/admin', { replace: true })
       })
 
@@ -100,6 +115,7 @@ export const AdminDashboardPage: React.FC = () => {
   }, [navigate])
 
   const handleLogout = async () => {
+    window.sessionStorage.removeItem('cp_admin_local_auth_v1')
     try {
       await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' })
     } finally {
@@ -972,3 +988,4 @@ export const AdminDashboardPage: React.FC = () => {
     </div>
   )
 }
+

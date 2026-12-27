@@ -251,9 +251,17 @@ export const CinematicPreloader: React.FC<CinematicPreloaderProps> = ({ onComple
           </h1>
         </div>
 
-        <p className="pl-sub mt-7 font-mono text-[11px] uppercase tracking-[0.22em] text-blue-200/85 sm:text-xs">
-          Corporate Trainer • National Trainer • Entrepreneur • Educationalist
-        </p>
+        <div className="pl-sub mt-7 flex flex-col items-center gap-1.5 text-center">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-blue-200 sm:text-xs">
+            Founder &amp; CEO - 9SFS
+          </p>
+          <p className="font-sans text-xs font-medium tracking-[0.04em] text-blue-100/90 sm:text-sm">
+            Life &amp; LIFE & LEADERSHIP STRATEGIST | Entrepreneurial Mentor | Corporate Trainer
+          </p>
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-blue-300/85 sm:text-[11px]">
+            Entrepreneur | Educationalist
+          </p>
+        </div>
 
         {/* Minimal hairline progress rule */}
         <div className="mt-8 h-[1.5px] w-44 overflow-hidden rounded-full bg-white/15">

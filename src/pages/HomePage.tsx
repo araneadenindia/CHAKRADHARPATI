@@ -20,7 +20,7 @@ export const HomePage: React.FC = () => {
   useScrollReveals(pageRef, [awards.length, ventures.length])
 
   useEffect(() => {
-    document.title = 'CHAKRADHAR PATI | Corporate Trainer, National Trainer, Entrepreneur & Educationalist'
+    document.title = 'CHAKRADHAR PATI | Founder & CEO - 9SFS | Life & Leadership Strategist'
   }, [])
 
   useEffect(() => {
@@ -95,11 +95,11 @@ export const HomePage: React.FC = () => {
               </span>
             </h1>
 
-            <p className="hero-stagger mt-5 text-[15px] font-semibold tracking-[0.01em] text-[#1e3a5f] sm:text-base">
+            <p className="hero-stagger mt-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1a56db] sm:text-[13px]">
               {hero.titlesLine}
             </p>
 
-            <p className="hero-stagger mt-5 max-w-xl text-base leading-relaxed text-[#475569] sm:text-[17px]">
+            <p className="hero-stagger mt-4 max-w-xl whitespace-pre-line text-base font-medium leading-[1.75] text-[#334155] sm:text-[17px]">
               {hero.intro}
             </p>
 

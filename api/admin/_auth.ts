@@ -141,3 +141,4 @@ export function isServerAuthConfigured(): boolean {
       process.env.ADMIN_SESSION_SECRET.length >= 32,
   )
 }
+

@@ -5,9 +5,9 @@ export const DEFAULT_CONTENT: PortfolioContent = {
   hero: {
     eyebrow: 'Rajamahendravaram, Andhra Pradesh',
     name: 'CHAKRADHAR PATI',
-    titlesLine: 'Corporate Trainer • National Trainer • Entrepreneur • Educationalist',
+    titlesLine: 'Founder & CEO - 9SFS',
     intro:
-      'Founder & CEO of 9SFS EDUPRO (9SFS Training Hub) and Managing Director of Harshateja English Medium School — transforming individuals from potential to performance through structured, practical, and result-oriented training.',
+      'Life & Leadership Strategist | Entrepreneurial Mentor | Corporate Trainer\nEntrepreneur | Educationalist',
     philosophy: 'I learn to lead, and I know to win.',
     portraitImage: '/assets/01-chakradhar-hero.png',
     portraitAlt:
@@ -19,7 +19,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     sectionLabel: 'Profile & Biography',
     headline: 'Transforming potential into purposeful leadership and communication excellence.',
     paragraphs: [
-      'Chakradhar Pati is an accomplished Corporate Trainer, National Trainer, Entrepreneur, Educationalist, and Leadership Development Professional based in Rajamahendravaram, Andhra Pradesh.',
+      'Chakradhar Pati, Founder & CEO - 9SFS, is a Life & Leadership Strategist, Entrepreneurial Mentor, Corporate Trainer, Entrepreneur, and Educationalist based in Rajamahendravaram, Andhra Pradesh.',
       'He is the Founder & CEO of 9SFS EDUPRO (9SFS Training Hub), an initiative built on the philosophy of “Basics to Brilliance”, with a mission to develop domain-specific communication, life skills, and business skills. Through 9SFS, he works towards transforming individuals from potential to performance through structured, practical, and result-oriented training programs.',
       'He also serves as the Managing Director of Harshateja English Medium School, contributing to the development of quality education and holistic student growth.',
       "His leadership and social contributions extend across several professional and community organizations. He is the Secretary of Gokavaram Mandal Private Schools Managements' Association (GOMPSMA), an Executive Committee Member of APPUSMA, and the Secretary of Manavooru Welfare Society.",

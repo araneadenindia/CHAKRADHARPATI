@@ -84,3 +84,4 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     buildSessionCookie(token),
   )
 }
+

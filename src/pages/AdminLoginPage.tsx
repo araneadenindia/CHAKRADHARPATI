@@ -2,14 +2,29 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AlertCircle, Eye, EyeOff, Lock, ShieldCheck } from 'lucide-react'
 
+// Temporary client-side localStorage CMS gate (SHA-256 of requested temp passcode).
+// NOTE: Client-side checks are NOT true server-side security. Only use while CMS
+// edits are local browser storage only. Configure api/admin/* server env vars before
+// attaching any shared database or cloud CMS.
+const LOCAL_AUTH_KEY = 'cp_admin_local_auth_v1'
+const TEMP_PASS_SHA256 = '63807f736208f685cfdef4c0083dd37671eeb8ab551fbdf45179c490ffe070ae'
+
+async function sha256Hex(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate()
-  const [username, setUsername] = useState('')
+  const [username, setUsername] = useState('admin')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [checking, setChecking] = useState(true)
-  const [backendStatus, setBackendStatus] = useState<'ready' | 'unconfigured' | 'offline'>('ready')
+  const [serverReady, setServerReady] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -22,26 +37,32 @@ export const AdminLoginPage: React.FC = () => {
     }
     meta.setAttribute('content', 'noindex, nofollow')
 
-    // Verify existing server-side HttpOnly session cookie
+    // Check server-side HttpOnly session first; fall back to temporary local gate
     fetch('/api/admin/session', { credentials: 'include' })
       .then(async (res) => {
         if (res.ok) {
           const data = (await res.json()) as { authenticated?: boolean }
+          setServerReady(true)
           if (data.authenticated) {
             navigate('/admin/dashboard', { replace: true })
-            return
           }
-          setBackendStatus('ready')
-        } else if (res.status === 503) {
-          setBackendStatus('unconfigured')
-        } else if (res.status === 404) {
-          setBackendStatus('offline')
-        } else {
-          setBackendStatus('ready')
+          return
+        }
+        if (res.status === 401) {
+          setServerReady(true)
+          return
+        }
+        // 404/503: static preview or server env vars not configured yet
+        setServerReady(false)
+        if (window.sessionStorage.getItem(LOCAL_AUTH_KEY) === '1') {
+          navigate('/admin/dashboard', { replace: true })
         }
       })
       .catch(() => {
-        setBackendStatus('offline')
+        setServerReady(false)
+        if (window.sessionStorage.getItem(LOCAL_AUTH_KEY) === '1') {
+          navigate('/admin/dashboard', { replace: true })
+        }
       })
       .finally(() => setChecking(false))
 
@@ -54,40 +75,44 @@ export const AdminLoginPage: React.FC = () => {
     e.preventDefault()
     setError('')
 
-    if (!username.trim() || !password) {
-      setError('Please enter both username and password.')
+    const trimmedPass = password.trim()
+    if (!trimmedPass) {
+      setError('Please enter the admin password.')
       return
     }
 
     setLoading(true)
     try {
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ username: username.trim(), password }),
-      })
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean
-        error?: string
+      if (serverReady) {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username: username.trim() || 'admin', password: trimmedPass }),
+        })
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean
+          error?: string
+        }
+        if (res.ok && data.ok) {
+          navigate('/admin/dashboard', { replace: true })
+          return
+        }
+        setError(data.error ?? 'Invalid username or password.')
+        return
       }
 
-      if (res.ok && data.ok) {
+      // Temporary local password gate (when serverless auth API is not configured)
+      const digest = await sha256Hex(trimmedPass)
+      if (digest === TEMP_PASS_SHA256) {
+        window.sessionStorage.setItem(LOCAL_AUTH_KEY, '1')
         navigate('/admin/dashboard', { replace: true })
         return
       }
 
-      if (res.status === 404) {
-        setBackendStatus('offline')
-        setError(
-          'Authentication API (/api/admin/login) is not running in this static preview. Deploy with the serverless API endpoints and server-side env vars to sign in.',
-        )
-        return
-      }
-
-      setError(data.error ?? 'Invalid username or password.')
+      setError('Invalid password. Please try again.')
     } catch {
-      setError('Unable to reach authentication server. Please verify backend deployment.')
+      setError('Unable to verify password in this browser context. Use HTTPS or localhost.')
     } finally {
       setLoading(false)
     }
@@ -117,26 +142,13 @@ export const AdminLoginPage: React.FC = () => {
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-slate-300">
-          Sign in with your administrator credentials to manage portfolio content, awards, and Instagram Reels.
+          Enter the admin password to manage portfolio content, awards, and Instagram Reels.
         </p>
 
-        {(backendStatus === 'unconfigured' || backendStatus === 'offline') && (
-          <div className="mt-5 rounded-2xl border border-amber-300/35 bg-amber-500/12 p-4 text-xs leading-relaxed text-amber-100">
-            <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-              <div>
-                <p className="font-semibold text-amber-200">
-                  Server-side authentication not yet configured
-                </p>
-                <p className="mt-1 text-amber-100/90">
-                  Credentials are never stored in browser code. Deploy the included{' '}
-                  <code className="rounded bg-black/30 px-1 font-mono">/api/admin/*</code> endpoints
-                  with <code className="rounded bg-black/30 px-1 font-mono">ADMIN_USERNAME</code>,{' '}
-                  <code className="rounded bg-black/30 px-1 font-mono">ADMIN_PASSWORD_HASH</code>,
-                  and <code className="rounded bg-black/30 px-1 font-mono">ADMIN_SESSION_SECRET</code>.
-                </p>
-              </div>
-            </div>
+        {!serverReady && !checking && (
+          <div className="mt-4 rounded-xl border border-amber-300/30 bg-amber-500/10 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-100">
+            <strong>Temporary local mode:</strong> Server-side auth API is not configured yet.
+            Changes save to browser <code className="font-mono">localStorage</code> only.
           </div>
         )}
 
@@ -145,25 +157,26 @@ export const AdminLoginPage: React.FC = () => {
             Verifying session...
           </p>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4" noValidate>
-            <div>
-              <label
-                htmlFor="admin-username"
-                className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-blue-200"
-              >
-                Username
-              </label>
-              <input
-                id="admin-username"
-                type="text"
-                autoComplete="username"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/35"
-                placeholder="Enter admin username"
-              />
-            </div>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+            {serverReady && (
+              <div>
+                <label
+                  htmlFor="admin-username"
+                  className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-blue-200"
+                >
+                  Username
+                </label>
+                <input
+                  id="admin-username"
+                  type="text"
+                  autoComplete="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/35"
+                  placeholder="admin"
+                />
+              </div>
+            )}
 
             <div>
               <label
@@ -210,14 +223,10 @@ export const AdminLoginPage: React.FC = () => {
               className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-[#071a38] transition hover:bg-blue-100 disabled:opacity-60"
             >
               <ShieldCheck className="h-4 w-4 text-[#1a56db]" />
-              <span>{loading ? 'Authenticating...' : 'Sign In to Admin'}</span>
+              <span>{loading ? 'Signing in...' : 'Enter CMS'}</span>
             </button>
           </form>
         )}
-
-        <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-          Protected by HttpOnly Session Auth &amp; Rate Limiting
-        </p>
       </div>
     </div>
   )

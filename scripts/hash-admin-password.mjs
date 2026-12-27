@@ -22,3 +22,4 @@ console.log(`ADMIN_USERNAME=admin`)
 console.log(`ADMIN_PASSWORD_HASH=${hash}`)
 console.log(`ADMIN_SESSION_SECRET=${sessionSecret}`)
 console.log(`ADMIN_REQUIRE_PASSWORD_CHANGE=true\n`)
+
