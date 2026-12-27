@@ -172,7 +172,7 @@ export const HomePage: React.FC = () => {
         roles={about.roles}
         brandPhilosophyLabel={about.brandPhilosophyLabel}
         brandPhilosophyQuote={about.brandPhilosophyQuote}
-        nineSfsBrandName={nineSfs.brandName}
+        nineSfsBrandName="9 Steps For Success"
       />
 
       {/* ============================================

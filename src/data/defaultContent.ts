@@ -37,7 +37,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     philosophyStatement: 'I learn to lead, and I know to win.',
     philosophyDetail:
       'He believes that every individual has enormous potential, and with the right knowledge, skills, attitude, and guidance, that potential can be transformed into excellence.',
-    brandPhilosophyLabel: '9SFS Brand Philosophy',
+    brandPhilosophyLabel: '9 SFS EDUPRO Philosophy',
     brandPhilosophyQuote: 'Basics to Brilliance',
     rolesTitle: 'Leadership Roles & Affiliations',
     roles: [
